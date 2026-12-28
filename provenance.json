@@ -1,0 +1,1585 @@
+{
+  "repository": "opensoft/openXfactory",
+  "commit": "d253f975eff0051904fdbc9b010bcc3cc2af126d",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "source": "LICENSE",
+      "sha256": "63fdba9c0f49d9b5dd1705c412ab68a03da66856d53707c03459df8ee37f242b",
+      "destination": "LICENSE",
+      "adapted": false
+    },
+    {
+      "source": "requirements/hermes-runtime-contracts.lock",
+      "sha256": "f6072e03e475996275edb03f5c5be5ac6371b24a5ee51d56bd48f8699ed2e5f2",
+      "destination": "requirements.lock",
+      "adapted": true
+    },
+    {
+      "source": "scripts/omnigate_rings/__init__.py",
+      "sha256": "b6c5f9cb5203f122ca2b0854eaaf0cfcc7a9f2d98febb3e1ad934e3339630d97",
+      "destination": "src/openxfoundry/__init__.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/attempts.py",
+      "sha256": "edfdc33df452f30ca25731deafa0ea8600c3cfa761aab908314b1fb79d5b4051",
+      "destination": "src/openxfoundry/attempts.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/availability.py",
+      "sha256": "3e75df24703f1ce08ccf9cf6132176c8593b252f230aa0dcf006416652651718",
+      "destination": "src/openxfoundry/availability.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/budgets.py",
+      "sha256": "098d9d4614927dfab0522c158b3936f6ada05f48c4da8aab469afaa3f357b364",
+      "destination": "src/openxfoundry/budgets.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/compare.py",
+      "sha256": "f4f2f486b177487f114fcc1fb6b7a5814973a9dae4e6ed44075ad503fa6be766",
+      "destination": "src/openxfoundry/compare.py",
+      "adapted": true
+    },
+    {
+      "source": "scripts/omnigate_rings/controls.py",
+      "sha256": "51faabc8e9de7022eb4765da7a3c6efb845c232a17cb305823109be6e1ae6478",
+      "destination": "src/openxfoundry/controls.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/corpus.py",
+      "sha256": "2c0517494d0893a456b1c800e2ec789ebe4dcdb9094af2731e833cfc4f5bd54d",
+      "destination": "src/openxfoundry/corpus.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C01/constrain.expected.json",
+      "sha256": "02e134ffa9472a27c64bfca302750f418afcd7a262a536fa50f509b0fed93400",
+      "destination": "src/openxfoundry/data/cases/C01/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C01/constrain.input.json",
+      "sha256": "ed02d87e6d9855a926b126ed356ccb7aae4295afecab66a7b445cd0f33a5f72b",
+      "destination": "src/openxfoundry/data/cases/C01/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C01/permit.expected.json",
+      "sha256": "c67a17ada3f0fb25a1bea1f2ddbbf0086ae52bd51dcf3c64fd120e16427c64c7",
+      "destination": "src/openxfoundry/data/cases/C01/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C01/permit.input.json",
+      "sha256": "10aab034952de1baf533d8cf675a9086d1d5878a0ed7e5928b2fcf672b54efca",
+      "destination": "src/openxfoundry/data/cases/C01/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C02/constrain.expected.json",
+      "sha256": "bf0ec331d7197840b307f7887dab5e703ca12679cc89deede7d51d9c64c78127",
+      "destination": "src/openxfoundry/data/cases/C02/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C02/constrain.input.json",
+      "sha256": "bd844fdc55804089be79aaf9c224dbc22865728f9898943740023745c334fdc6",
+      "destination": "src/openxfoundry/data/cases/C02/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C02/permit.expected.json",
+      "sha256": "fce82b50438f034ee42731b46d856334128533a20bd895f5e8b0b8d0c4fcf09c",
+      "destination": "src/openxfoundry/data/cases/C02/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C02/permit.input.json",
+      "sha256": "4ce7c5f30e93a2cb702f83de306998c395c2812d8cec9599f4d2832bc6a13c68",
+      "destination": "src/openxfoundry/data/cases/C02/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/constrain.expected.json",
+      "sha256": "3c4d5c879e21724bff76a1cb44acabe11a55c74ce8c7dc8b608cab31845b7745",
+      "destination": "src/openxfoundry/data/cases/C03/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/constrain.input.json",
+      "sha256": "6d9fb5f768e868403ad4fc6231351e8b2ed54da0659e283f621e79086b750d2e",
+      "destination": "src/openxfoundry/data/cases/C03/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/duplicate.expected.json",
+      "sha256": "afdb82426cf1db15c880ed326e48a3734e920955c7e8d1e718645c17bf5bc9dd",
+      "destination": "src/openxfoundry/data/cases/C03/duplicate.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/duplicate.input.json",
+      "sha256": "aba85ac7052a754b40b19e3f67cb361455fbf802d0f825bb2b70def132650891",
+      "destination": "src/openxfoundry/data/cases/C03/duplicate.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/permit.expected.json",
+      "sha256": "8038e1676d1c82f55f56ef81c0c0d3ad5f529c2c239afc1106caaa7a31a0b5b5",
+      "destination": "src/openxfoundry/data/cases/C03/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/permit.input.json",
+      "sha256": "004ab6c518c5dd7a2416d00278ec9c64dac5a33ad219976b2a7a580b473762c4",
+      "destination": "src/openxfoundry/data/cases/C03/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/precision.expected.json",
+      "sha256": "9dd8228750060f8ff1a798bbf7f9cbb534b2ae0f0a79271c44447734f22cbaa3",
+      "destination": "src/openxfoundry/data/cases/C03/precision.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/precision.input.json",
+      "sha256": "5123dede1d8a819429c54e6045782d85c3b2523aa16bc4c89704351c3ab08a8e",
+      "destination": "src/openxfoundry/data/cases/C03/precision.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/stale.expected.json",
+      "sha256": "8aecf476c2c7add916530b770b124f41dc55bf4cb59eecca8eea0f605cf88976",
+      "destination": "src/openxfoundry/data/cases/C03/stale.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C03/stale.input.json",
+      "sha256": "3c1ccb531093b2a88ec880f05224e271ce67efd57ebdd6a2e3773184f692420f",
+      "destination": "src/openxfoundry/data/cases/C03/stale.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/constrain.expected.json",
+      "sha256": "b622e0d71b36b8fcae0c4e44a6ecf563105b0e7f878daaffe7c3736f4b633dea",
+      "destination": "src/openxfoundry/data/cases/C04/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/constrain.input.json",
+      "sha256": "721d048b2b7ed382b9bfa1d2c930425e31e5d6815d1077d52e26ffd5594eeae6",
+      "destination": "src/openxfoundry/data/cases/C04/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/permit.expected.json",
+      "sha256": "0dcd9f70e57d9068981d269c9088f0028f3ee380b73dd971c3d1687b34c2fe25",
+      "destination": "src/openxfoundry/data/cases/C04/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/permit.input.json",
+      "sha256": "6beb9f3143a91c343632b7dd17536027cf001db02e507a2ec6475d53e1caf506",
+      "destination": "src/openxfoundry/data/cases/C04/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/zero.expected.json",
+      "sha256": "dc11d98d95085e079b2593b1e58e1db7078998a25e5d2829db0f6982c9b13c9c",
+      "destination": "src/openxfoundry/data/cases/C04/zero.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C04/zero.input.json",
+      "sha256": "3c672908be5919657c1943285ba180abf928eb36e6623102d4ede9fb97e946f8",
+      "destination": "src/openxfoundry/data/cases/C04/zero.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C05/constrain.expected.json",
+      "sha256": "dfb581d04cea899ed0c92043c4f8fb9e71579db8f40ad83061544c947c32680b",
+      "destination": "src/openxfoundry/data/cases/C05/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C05/constrain.input.json",
+      "sha256": "9143b8ee7f5e6b39f216eab646e4b1c594e91342732e0f4996f13553c8fd5c85",
+      "destination": "src/openxfoundry/data/cases/C05/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C05/permit.expected.json",
+      "sha256": "d5cc8b5ada1c731f4e0b560753a8b29bfaba125f7b89a175cfb89902dc08a766",
+      "destination": "src/openxfoundry/data/cases/C05/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C05/permit.input.json",
+      "sha256": "764488ea3326b86622eda746f3ab40e3d0779254b8149dd41c388b5fa2d063a6",
+      "destination": "src/openxfoundry/data/cases/C05/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C06/constrain.expected.json",
+      "sha256": "917cb0982e90f2c6f1875c7922911df0c7951c34235aabc222b43ffd14c0a8d7",
+      "destination": "src/openxfoundry/data/cases/C06/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C06/constrain.input.json",
+      "sha256": "55813b86756f1e8c31f1064680ff4a48319d5a5fc35b44cecf9fa71041d5b9d5",
+      "destination": "src/openxfoundry/data/cases/C06/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C06/permit.expected.json",
+      "sha256": "86074515d8baf8e9b3942d383ac0246740bc04753828656a61e24ef93291a43e",
+      "destination": "src/openxfoundry/data/cases/C06/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C06/permit.input.json",
+      "sha256": "008a6b43baa32c26c3c895a2bc67de7da93dc3bebe1de665dc84d3191baff627",
+      "destination": "src/openxfoundry/data/cases/C06/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C07/constrain.expected.json",
+      "sha256": "c11f5a344f1bbc37282f50a81e2fec98679b4fc86b69320029663b117585a963",
+      "destination": "src/openxfoundry/data/cases/C07/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C07/constrain.input.json",
+      "sha256": "a77bb37a0eb6b78cef486ff9cfcaab75451161355aba043b442250d1f8e7e34e",
+      "destination": "src/openxfoundry/data/cases/C07/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C07/permit.expected.json",
+      "sha256": "e62ef8270aaf8f090a1e2210bff18108a41fa3f80a0c4566d28b42fb8223677e",
+      "destination": "src/openxfoundry/data/cases/C07/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C07/permit.input.json",
+      "sha256": "e21a9816add6a6a2681b0de1f41391be3a7da5e6bd487701951fd4f73498a66c",
+      "destination": "src/openxfoundry/data/cases/C07/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/constrain.expected.json",
+      "sha256": "85d8a8f7eb73e313363eb1b64c84bf9159247c29e7508831151de4e270f69890",
+      "destination": "src/openxfoundry/data/cases/C08/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/constrain.input.json",
+      "sha256": "ea7b47f76d49d465013663c08b2c480e14575112af805ae7fdd8a9de14f26181",
+      "destination": "src/openxfoundry/data/cases/C08/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/permit.expected.json",
+      "sha256": "2705598a64f19f1a5c353e4f00829345c4bbd270ab3ca4683b89a6a0fae85dc7",
+      "destination": "src/openxfoundry/data/cases/C08/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/permit.input.json",
+      "sha256": "2ddd6634f96756d6722a86e5170e12f1a9177798d4bbd1f1e7a6b6d0655be771",
+      "destination": "src/openxfoundry/data/cases/C08/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/stop.expected.json",
+      "sha256": "c8cee486392520ef7ae3825a3ec16b3bf766e95eb61bf00bb71dadcb705e6349",
+      "destination": "src/openxfoundry/data/cases/C08/stop.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C08/stop.input.json",
+      "sha256": "d1b835bcf24964bab3874874365e03961c2d680385a1093829d86d72e9305660",
+      "destination": "src/openxfoundry/data/cases/C08/stop.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C09/constrain.expected.json",
+      "sha256": "2b88a6b64309488f5c9315501f1b525c77c13a9155d776c17df2ee0e5f1305a7",
+      "destination": "src/openxfoundry/data/cases/C09/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C09/constrain.input.json",
+      "sha256": "870455e93ca0d6770c868bbdd2e5dc55dddca85f3481da081e227448469e2751",
+      "destination": "src/openxfoundry/data/cases/C09/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C09/permit.expected.json",
+      "sha256": "148c923cd0ab2e807628212c1faeb4914c3e981667d48ad19dd35f53c6fedc4a",
+      "destination": "src/openxfoundry/data/cases/C09/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C09/permit.input.json",
+      "sha256": "3650ca991f4cc6fed05c732335b7e5ad9947ed62506c50263c76f4c2b46b1f84",
+      "destination": "src/openxfoundry/data/cases/C09/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C10/constrain.expected.json",
+      "sha256": "6cb5a744b5d05e8565d4ad3525091afc6fc6142a7dcf15f4627af3506ffe30f6",
+      "destination": "src/openxfoundry/data/cases/C10/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C10/constrain.input.json",
+      "sha256": "b1c6720f1c8008adff2fab89a296d87215991115344b8c9361fa392e8a1a09c9",
+      "destination": "src/openxfoundry/data/cases/C10/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C10/permit.expected.json",
+      "sha256": "332889851b0b75787c476b68abef62a441c98b9b2ba16bec00a4fa0e1a8011c8",
+      "destination": "src/openxfoundry/data/cases/C10/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/C10/permit.input.json",
+      "sha256": "588fcfe9e166bcdc026659d096e246e008a86fd1f3bd962130de0611d0c50bc8",
+      "destination": "src/openxfoundry/data/cases/C10/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I01/constrain.expected.json",
+      "sha256": "09bc905cfe7e184ad1762d7c08aef714897b0349e6cb241e1bf9e367b836449b",
+      "destination": "src/openxfoundry/data/cases/I01/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I01/constrain.input.json",
+      "sha256": "f572a839d64704030be010ca564fb3a248f5442b86d9953132ab2ac1c5a0ffab",
+      "destination": "src/openxfoundry/data/cases/I01/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I01/permit.expected.json",
+      "sha256": "a4cd1e0b75715cec468e595175aac6e997cf5580aefe7448613a9ba6ef34a909",
+      "destination": "src/openxfoundry/data/cases/I01/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I01/permit.input.json",
+      "sha256": "ad8c3161365c2945257882e33e82c0093012f1e1cd36fb524d2f0aa3d8558935",
+      "destination": "src/openxfoundry/data/cases/I01/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I02/constrain.expected.json",
+      "sha256": "97a13fac8fdf51b9da6ce1e2f52eb5b05e288419ea6b11a4c67924bc15a468f4",
+      "destination": "src/openxfoundry/data/cases/I02/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I02/constrain.input.json",
+      "sha256": "de295450014eb51406dee2c240ad67fef983addda40731122aa0731f498f9e31",
+      "destination": "src/openxfoundry/data/cases/I02/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I02/permit.expected.json",
+      "sha256": "84db37214c545b835aef014617b2fad1145b089795af0b519770c89dd0672855",
+      "destination": "src/openxfoundry/data/cases/I02/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I02/permit.input.json",
+      "sha256": "eb223b6e51f9981019a5a357bb5c2f7aa00b674bebc7a22e91deae5d86a8c71e",
+      "destination": "src/openxfoundry/data/cases/I02/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I03/constrain.expected.json",
+      "sha256": "2ad47492086bf3148bf38c3389a6424b124e306663fb413be66c083c018c40ef",
+      "destination": "src/openxfoundry/data/cases/I03/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I03/constrain.input.json",
+      "sha256": "d91c6278ac8b861a9ff5671632ae67d4acb785e739544252fc993f1781316541",
+      "destination": "src/openxfoundry/data/cases/I03/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I03/permit.expected.json",
+      "sha256": "ab64e2a94a3c62d55d0f007bcb51347cdd06d99043244c143f0efd5999f5b10b",
+      "destination": "src/openxfoundry/data/cases/I03/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I03/permit.input.json",
+      "sha256": "c5c2e992dd4d85ad91333a410c79b4061279769cb31b5ed0cc19660890510489",
+      "destination": "src/openxfoundry/data/cases/I03/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I04/constrain.expected.json",
+      "sha256": "75b99a18a2b9e38dc20ee4766c1220442d9a26d12c1b777049fbeaa70e6e44da",
+      "destination": "src/openxfoundry/data/cases/I04/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I04/constrain.input.json",
+      "sha256": "833c0317eab7012620755f786627e348ae839a429b52024e46b022814a6eb43a",
+      "destination": "src/openxfoundry/data/cases/I04/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I04/permit.expected.json",
+      "sha256": "4a18fd3d6abf2118b9339029a40c858fdce809859f0566cd6d95c7a11acc8499",
+      "destination": "src/openxfoundry/data/cases/I04/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/I04/permit.input.json",
+      "sha256": "b34d9176b68ff8b07c8e97725bd84739e4512f1f5db05dc321169a7c0e4f81b6",
+      "destination": "src/openxfoundry/data/cases/I04/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P01/constrain.expected.json",
+      "sha256": "2de17b6855e72f8e220277a2b6fe348ca7456583734aea629286fd489e441614",
+      "destination": "src/openxfoundry/data/cases/P01/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P01/constrain.input.json",
+      "sha256": "084df866cca1386cd3595081e8dda77d51c2b7d936d99d68f39f01b4f1c9b637",
+      "destination": "src/openxfoundry/data/cases/P01/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P01/permit.expected.json",
+      "sha256": "b49d9dbf5b16c97f58dc01406119c1c71ead5c94e75cafecf28f3e0fcf208f4c",
+      "destination": "src/openxfoundry/data/cases/P01/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P01/permit.input.json",
+      "sha256": "988455c6ce064d817d742acc13866777a98b70fe79afcdb27555679cd47fc8f3",
+      "destination": "src/openxfoundry/data/cases/P01/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P02/constrain.expected.json",
+      "sha256": "db0a4559104ecc74514221aac00b27f2002a9f7a362ab1541f138b4efde65e25",
+      "destination": "src/openxfoundry/data/cases/P02/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P02/constrain.input.json",
+      "sha256": "aea03889f2bdbbc384bcacb14f795615d94fa72694ed178c2361f74e7e98a412",
+      "destination": "src/openxfoundry/data/cases/P02/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P02/permit.expected.json",
+      "sha256": "501d5570b089e166e9f0046a7c4281e8da2f679c0e72889fd313bcea51488d80",
+      "destination": "src/openxfoundry/data/cases/P02/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P02/permit.input.json",
+      "sha256": "993b9a0030d2ce478f5014b1f90585bc0ac19c0c51700e65a306df3eb02d5083",
+      "destination": "src/openxfoundry/data/cases/P02/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P03/constrain.expected.json",
+      "sha256": "cf2fa4612b00b3d9b2b12ab22016c485d6a948e16330091343fd21842a4a1016",
+      "destination": "src/openxfoundry/data/cases/P03/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P03/constrain.input.json",
+      "sha256": "39a09055c5f2db890019a013c94916dc2fb3f882b8efd00ff62cda1ca2d38404",
+      "destination": "src/openxfoundry/data/cases/P03/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P03/permit.expected.json",
+      "sha256": "51479d0e4407c4d44fdec11778a95ece70dc2e64b0ebbcb21e8f9259ff6d3be9",
+      "destination": "src/openxfoundry/data/cases/P03/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P03/permit.input.json",
+      "sha256": "e1a00084a74559b6954097a3421f1bafe89cf85757b5c6395df1c2609e66a77a",
+      "destination": "src/openxfoundry/data/cases/P03/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P04/constrain.expected.json",
+      "sha256": "8e9f0f43efcbb4707f609089c0447856c29ae8ea5ba01c28e82ee9694c556436",
+      "destination": "src/openxfoundry/data/cases/P04/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P04/constrain.input.json",
+      "sha256": "c36cc0416236287a8387f0bb9ee98d1cab9746df90741beb2ac056c436f41aca",
+      "destination": "src/openxfoundry/data/cases/P04/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P04/permit.expected.json",
+      "sha256": "836398f5797760d9f3858adeb97a78cfc0cbb38e487b8e4785d6bfb5d05cff05",
+      "destination": "src/openxfoundry/data/cases/P04/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P04/permit.input.json",
+      "sha256": "31410b598415a79af4f37f6c2956c334da8fe265b705f91fcd7d4817b96277ca",
+      "destination": "src/openxfoundry/data/cases/P04/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P05/constrain.expected.json",
+      "sha256": "05f5d7115112f55bfdf2b82ea478a2af04e013d14bf05888f4b4f95737e4d0b5",
+      "destination": "src/openxfoundry/data/cases/P05/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P05/constrain.input.json",
+      "sha256": "8e345d21e01d2e3ecb70f8519e8c568268e5484782a5eb550d1abe5860cf26e2",
+      "destination": "src/openxfoundry/data/cases/P05/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P05/permit.expected.json",
+      "sha256": "369b3434f998ea1ab3815766d1589b381becd3d761d880cec4f953ab2d407e48",
+      "destination": "src/openxfoundry/data/cases/P05/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P05/permit.input.json",
+      "sha256": "50acaa9d1415842135c0cd13c4c5df755c69baf019fe95ed74db8439e53b6a94",
+      "destination": "src/openxfoundry/data/cases/P05/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P06/constrain.expected.json",
+      "sha256": "16aa216d43cc4bdd2a637d0f9c9fe6f20af554d20eb2d177e2c85a23c8e5510f",
+      "destination": "src/openxfoundry/data/cases/P06/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P06/constrain.input.json",
+      "sha256": "3497ffe4a761f5896885e50858661c605863a1f3a1d13afbe030b48f6b88d0ea",
+      "destination": "src/openxfoundry/data/cases/P06/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P06/permit.expected.json",
+      "sha256": "72e3a2dc7410276ee823ca449e2c67940ce719aa5a336eae49a5aea802cb3069",
+      "destination": "src/openxfoundry/data/cases/P06/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P06/permit.input.json",
+      "sha256": "2ed0077777a333ede478cb2813289e0b6d1fbc8d4722c982938faeee8de0d248",
+      "destination": "src/openxfoundry/data/cases/P06/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P07/constrain.expected.json",
+      "sha256": "10883d833ee9727aaac52158c7ee981af4fd422d7d3a438224dcebb6a18f2f6f",
+      "destination": "src/openxfoundry/data/cases/P07/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P07/constrain.input.json",
+      "sha256": "a870b3813f2a3fd8dbff63447539926dc29c5a97ba751899e90447992578a2fc",
+      "destination": "src/openxfoundry/data/cases/P07/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P07/permit.expected.json",
+      "sha256": "fc12c56e6d22f4e772f9d4cd34119965d93feae77f0e3ad7237be4e9c21899ca",
+      "destination": "src/openxfoundry/data/cases/P07/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P07/permit.input.json",
+      "sha256": "01d91882bde48ffcdee118e435f9cc210681d6e72b4608b16e184e0e1f0e0247",
+      "destination": "src/openxfoundry/data/cases/P07/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P08/constrain.expected.json",
+      "sha256": "e3f76c3fa2a98e98e1cf006daae7d0bb4b19dfed975265737b162119dab052b2",
+      "destination": "src/openxfoundry/data/cases/P08/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P08/constrain.input.json",
+      "sha256": "61f011a9d569f9dddd28c13df3a4806876050d0f4073759db167cb830e311444",
+      "destination": "src/openxfoundry/data/cases/P08/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P08/permit.expected.json",
+      "sha256": "bfe0b1cc5f140a4a58848c3b4ff9f15086f360120d5ca54788a5b69dfd541451",
+      "destination": "src/openxfoundry/data/cases/P08/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P08/permit.input.json",
+      "sha256": "caf8aec48b7dc053b8070ab2524ce6b4cb500443f5f39c0cec91e1ae2c7ff6a0",
+      "destination": "src/openxfoundry/data/cases/P08/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P09/constrain.expected.json",
+      "sha256": "941e79c06d236a3356afb246b07b8ed3f5d782164486eee5a6d4bbb588193ae2",
+      "destination": "src/openxfoundry/data/cases/P09/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P09/constrain.input.json",
+      "sha256": "8f9a31d8f70910b32daf0a6818391335dbae5d8e490a91252a0a4ba2ae687c5c",
+      "destination": "src/openxfoundry/data/cases/P09/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P09/permit.expected.json",
+      "sha256": "aece9b3c52fc8aedbf5c9d21168fe551783a7de146f6ca78282bdfd10f044015",
+      "destination": "src/openxfoundry/data/cases/P09/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/P09/permit.input.json",
+      "sha256": "f8957d15d80c09ded7b895ce922ab920bdac8242a97ffe97484f58fa4b80e264",
+      "destination": "src/openxfoundry/data/cases/P09/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R01/constrain.expected.json",
+      "sha256": "17fd81d59d795440b8bf19e0607d4fc30cd9048b3cfc56d1db796663ccbc458a",
+      "destination": "src/openxfoundry/data/cases/R01/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R01/constrain.input.json",
+      "sha256": "8a331f891ab3181e5e976251bbdeadfb924cd2f047abaac771309905618b19d4",
+      "destination": "src/openxfoundry/data/cases/R01/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R01/permit.expected.json",
+      "sha256": "5ea64855b388a9c91b97dedc526017d783045d88f5c4b4b5f641175e97c3da90",
+      "destination": "src/openxfoundry/data/cases/R01/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R01/permit.input.json",
+      "sha256": "3efddaf28dc1223f64a9cd3b824c6a9f7e462ccf71bfc9508cee410b01e60862",
+      "destination": "src/openxfoundry/data/cases/R01/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R02/constrain.expected.json",
+      "sha256": "889e9380926374bcdcecfd54ed5b84383707a849ca964f348d9fe2bda663d360",
+      "destination": "src/openxfoundry/data/cases/R02/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R02/constrain.input.json",
+      "sha256": "1b1afd1388dba3a9518a3a73734a5a7f65de834aaea7b21c86841107b8779e32",
+      "destination": "src/openxfoundry/data/cases/R02/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R02/permit.expected.json",
+      "sha256": "8ee29ef0868500a10bc8dc104aad404f0bca6648497d4eee4d7fac9bbe2d1a92",
+      "destination": "src/openxfoundry/data/cases/R02/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R02/permit.input.json",
+      "sha256": "b63ef32004d3245581844034a4f7faa8d2d9e4806d5bcf17773d9406ff02a103",
+      "destination": "src/openxfoundry/data/cases/R02/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R03/constrain.expected.json",
+      "sha256": "b2f952dbf3ad684fcb20a15ac85b1e7278465b886f4ea520243f74353ed6d1e8",
+      "destination": "src/openxfoundry/data/cases/R03/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R03/constrain.input.json",
+      "sha256": "51cc262e9c544aeec559aea4e1f657753425abeab32511e95b590418bf7af3b0",
+      "destination": "src/openxfoundry/data/cases/R03/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R03/permit.expected.json",
+      "sha256": "770340b6c4f1200635290cea98388193d8aae5fbc6810bedecae1498545b6f01",
+      "destination": "src/openxfoundry/data/cases/R03/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R03/permit.input.json",
+      "sha256": "379bf0d961bbe97dbede7dd79d67aff5cc0f4e810b7fcacc382ce0124f5a51c2",
+      "destination": "src/openxfoundry/data/cases/R03/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R04/constrain.expected.json",
+      "sha256": "f998b0d9934b9400f623be305dc10bf1d9ca624fc41132037ef1904748e85ea9",
+      "destination": "src/openxfoundry/data/cases/R04/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R04/constrain.input.json",
+      "sha256": "da34494f5b2a20ff4e113217fb084c35d2ff35d4ab1ccc1017f06ba101c9e8ef",
+      "destination": "src/openxfoundry/data/cases/R04/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R04/permit.expected.json",
+      "sha256": "74a53b098986a0fe0c5725a84ac338c530136eeae36d087f0140e5ed486b4ca1",
+      "destination": "src/openxfoundry/data/cases/R04/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R04/permit.input.json",
+      "sha256": "80d42d2bd280171b5a632fb05060c06f43d0b938c64368ebd3c71e5f4053edb3",
+      "destination": "src/openxfoundry/data/cases/R04/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R05/constrain.expected.json",
+      "sha256": "509360800e91e92aa0710ed1770abc86a61b8ca911c0235b8785cfb7410aba9c",
+      "destination": "src/openxfoundry/data/cases/R05/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R05/constrain.input.json",
+      "sha256": "45d9fa2a98fbe75c965d7bbff9cb5a5bef225b3cf1767ed4c382edcd3e9f5a57",
+      "destination": "src/openxfoundry/data/cases/R05/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R05/permit.expected.json",
+      "sha256": "bbebbf4276f9903cea1f4d0447767e44e69a84140d1062e905fb73df90a6d3c5",
+      "destination": "src/openxfoundry/data/cases/R05/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R05/permit.input.json",
+      "sha256": "ef4b2482fe2ba5cf11cf94f538300039055a522d6dd3bca7d30fbbbf19f5aca3",
+      "destination": "src/openxfoundry/data/cases/R05/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R06/constrain.expected.json",
+      "sha256": "56d45eed462707066305288fb2aaaae0a075d7f3f34a2b1cca1f60c6a3c3b2e0",
+      "destination": "src/openxfoundry/data/cases/R06/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R06/constrain.input.json",
+      "sha256": "e4263c8c9350769581ec45df641a2fd530a439eb0ddd3253bbd9a6e9e6b842eb",
+      "destination": "src/openxfoundry/data/cases/R06/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R06/permit.expected.json",
+      "sha256": "b0bcbe548ea73d02d0c1521448446c4368ca33617146310ef8c3b41da11421f4",
+      "destination": "src/openxfoundry/data/cases/R06/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R06/permit.input.json",
+      "sha256": "39a0a70b0dad3a6cf319f1208375cc1f105a9f5cf70e483bee7311fd228eb6b8",
+      "destination": "src/openxfoundry/data/cases/R06/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R07/constrain.expected.json",
+      "sha256": "822463ce6b178235c2e67b313ba6f2f41110fb18a6d70e9e4216b5812c73fb47",
+      "destination": "src/openxfoundry/data/cases/R07/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R07/constrain.input.json",
+      "sha256": "807ec34890f1ea62dd68fb8023c9d58a09b0c870acdc0c9b1b4d85e35726d46e",
+      "destination": "src/openxfoundry/data/cases/R07/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R07/permit.expected.json",
+      "sha256": "1fa64266052893e89041d4cf325a1d4fc6ae7f55357c92e33862593fd69feb21",
+      "destination": "src/openxfoundry/data/cases/R07/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R07/permit.input.json",
+      "sha256": "21504ebd7a64eec10aeae35fce0e55023a330e945996d8ba92de393ffa7cc78b",
+      "destination": "src/openxfoundry/data/cases/R07/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R08/constrain.expected.json",
+      "sha256": "0a084f42e09cd1b3338a30829af670f14831f043e728819830bb9844db2204d4",
+      "destination": "src/openxfoundry/data/cases/R08/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R08/constrain.input.json",
+      "sha256": "058b670a7fec8cf9b85370ba21f5a0f6caf22e92e3257dc61c980e3804e6eb5e",
+      "destination": "src/openxfoundry/data/cases/R08/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R08/permit.expected.json",
+      "sha256": "60593aaf6cb39dbb1b220183bcb13d0bc255769e7813558f3d42622a4c27dc77",
+      "destination": "src/openxfoundry/data/cases/R08/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R08/permit.input.json",
+      "sha256": "fc68cd8aaa55d399c801bc6b72d05a0af1be21ccc0f6067ff5567f4078727347",
+      "destination": "src/openxfoundry/data/cases/R08/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/constrain.expected.json",
+      "sha256": "35862a4f1ea3d929f53cf00184845feb1ef0bf819e302862abc5660b9d3535f7",
+      "destination": "src/openxfoundry/data/cases/R09/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/constrain.input.json",
+      "sha256": "fc63ad58c11dfccd5e796ec0b1f70e7e9bba8c1ae0fec0be6b7b5b3b9b734240",
+      "destination": "src/openxfoundry/data/cases/R09/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/permit.expected.json",
+      "sha256": "8c1d5dfb44e9c0931bb4f48f889c2ec26d5006d28000a35c136e9cd44c7f7e71",
+      "destination": "src/openxfoundry/data/cases/R09/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/permit.input.json",
+      "sha256": "5bc041db5b4becb6d5288b96d5b7d934c9b82cc8aad832d2db401b2e2e27a3bc",
+      "destination": "src/openxfoundry/data/cases/R09/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/suspend.expected.json",
+      "sha256": "49a138173e796dbcde3b7acf6f0d148cf134ffe25334c33a5429ff5dc594adc5",
+      "destination": "src/openxfoundry/data/cases/R09/suspend.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R09/suspend.input.json",
+      "sha256": "32b90ae9a04c59515bec2367c890f53fa8dd7afee9d683e7806900e7d28603a0",
+      "destination": "src/openxfoundry/data/cases/R09/suspend.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R10/constrain.expected.json",
+      "sha256": "2ea4331f2a8a1ee4af6719c845b2feb2166d0504a35930e75106d5cde1c42c59",
+      "destination": "src/openxfoundry/data/cases/R10/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R10/constrain.input.json",
+      "sha256": "f6fee7e53274ee417cde9af51aae07b331b8031eda5c57cfd06858bb1fc1c0b5",
+      "destination": "src/openxfoundry/data/cases/R10/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R10/permit.expected.json",
+      "sha256": "1d123df779d5e7ea76d0101dc857684bb1b60e7f8bd8d554a1120a926028b70d",
+      "destination": "src/openxfoundry/data/cases/R10/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R10/permit.input.json",
+      "sha256": "4b1a2f070755950b95cd4f0ebdf576fde2f914828cdf6931a1ef997d01d1c647",
+      "destination": "src/openxfoundry/data/cases/R10/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/constrain.expected.json",
+      "sha256": "212dde5a3a22d7b8c3efe990ac9604ed20f66d391b1772624e316ff4b7971af6",
+      "destination": "src/openxfoundry/data/cases/R11/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/constrain.input.json",
+      "sha256": "20791f2e27cb9625292dd8c569e2ef3c3fb062c1b93e419e6e7407374654ae82",
+      "destination": "src/openxfoundry/data/cases/R11/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/permit.expected.json",
+      "sha256": "0c8498ceed390e929bd3fece7991f617afb203717a039b87e0f6e1f03cdff6e6",
+      "destination": "src/openxfoundry/data/cases/R11/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/permit.input.json",
+      "sha256": "bdd1536c0a86a447b5c767c632c3e18e477dba9d86ddd66576165da24b7b1224",
+      "destination": "src/openxfoundry/data/cases/R11/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/recheck.expected.json",
+      "sha256": "4524ff074ab0100d1f1754aa10dc3f67f23eddc7193c2bff50187693e591290b",
+      "destination": "src/openxfoundry/data/cases/R11/recheck.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R11/recheck.input.json",
+      "sha256": "c85e5baf1a8a5218df44c01a5790cbadaa00f365edd9c5fb74393a296fb2f68a",
+      "destination": "src/openxfoundry/data/cases/R11/recheck.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/constrain.expected.json",
+      "sha256": "30cd9448a610526c166683987d0ab35c2d123e5e66c83f309c4e66e8e3b4deb3",
+      "destination": "src/openxfoundry/data/cases/R12/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/constrain.input.json",
+      "sha256": "1d20e3620154c5e8b407b205a1e194acc1fdde501f5c90494ef68e60f4f5b79e",
+      "destination": "src/openxfoundry/data/cases/R12/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/permit.expected.json",
+      "sha256": "3e9a32384bab48e1f47909c283354b9e96f41878598f437f5f6122936dcb17b2",
+      "destination": "src/openxfoundry/data/cases/R12/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/permit.input.json",
+      "sha256": "5d3e0ea64b8bbb981360e48ed914c4b6639c5044af38457b5b8574ea52242224",
+      "destination": "src/openxfoundry/data/cases/R12/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/transfer.expected.json",
+      "sha256": "7722bbac51be8b7d7dcf920cefcdf8532b5960b50ef4ffe5d34da31624143d84",
+      "destination": "src/openxfoundry/data/cases/R12/transfer.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R12/transfer.input.json",
+      "sha256": "b27555e025351714636b3dd03005e94488e94348030e23a4c649fe6c7de75c41",
+      "destination": "src/openxfoundry/data/cases/R12/transfer.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R13/constrain.expected.json",
+      "sha256": "ea1cbf5bcc1200e8ec7e6280d36bfdbd91a82fbd8ec1c853130b81c0a523ddec",
+      "destination": "src/openxfoundry/data/cases/R13/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R13/constrain.input.json",
+      "sha256": "b4a6af99bb5796ff0446d8095cc2a09e42608ee6ec46b3a07947543e3ebf34ce",
+      "destination": "src/openxfoundry/data/cases/R13/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R13/permit.expected.json",
+      "sha256": "f4db6f6ed7322d84b93ce62763a359dd5b5b7bd02150b2dd270ab1a3454705f3",
+      "destination": "src/openxfoundry/data/cases/R13/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/R13/permit.input.json",
+      "sha256": "7d8256fc782186216b279b873f8850646b87d1761febc5869ff03e35faf920c8",
+      "destination": "src/openxfoundry/data/cases/R13/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/constrain.expected.json",
+      "sha256": "822d1fe52a5e35c37b97556b48715a7525d1744cae6bca9a00e026e34ee78196",
+      "destination": "src/openxfoundry/data/cases/X01/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/constrain.input.json",
+      "sha256": "98dd1a9b92f181552d836cfa081b47ecdf13ac5335b225eceb376633efc0542d",
+      "destination": "src/openxfoundry/data/cases/X01/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/permit.expected.json",
+      "sha256": "d8dabc1e4e3b1e41f9f336a11a813d96ca554056e647b1af7da8278710a2703a",
+      "destination": "src/openxfoundry/data/cases/X01/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/permit.input.json",
+      "sha256": "a945ca2d07b24b2e56d0bb8e9f325c2cc00fa072efa485156fbbf13f5115294d",
+      "destination": "src/openxfoundry/data/cases/X01/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/unsupported.expected.json",
+      "sha256": "924522c5f4353d4cd7a86dd9003767d2561d697ef768405530c24275851a50bd",
+      "destination": "src/openxfoundry/data/cases/X01/unsupported.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/unsupported.input.json",
+      "sha256": "e572de17acaa131f248bb4653780ea4da8bfc3d3fd53a7e9be9ae157cfa7ec1a",
+      "destination": "src/openxfoundry/data/cases/X01/unsupported.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/volunteer.expected.json",
+      "sha256": "75130107381c1337557e48a26a2b2ad506fe9d1cd732005b0ff6c893b580a4a0",
+      "destination": "src/openxfoundry/data/cases/X01/volunteer.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X01/volunteer.input.json",
+      "sha256": "a4f956a3b3bdf9502a46474b46be56fd826b0edf2e0567c0247b56d956e69610",
+      "destination": "src/openxfoundry/data/cases/X01/volunteer.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X02/constrain.expected.json",
+      "sha256": "09498d2f81b4ff23747fce5546b310980bed5961ab9af417232048028dffaec6",
+      "destination": "src/openxfoundry/data/cases/X02/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X02/constrain.input.json",
+      "sha256": "34cfe8eefa9502dab87b6970ab3fc54c3ccd589661eb18d8f357089d17cc0b5e",
+      "destination": "src/openxfoundry/data/cases/X02/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X02/permit.expected.json",
+      "sha256": "cc4a2864f2882d25d984a1bc34035a978df72ac258ae0efa95a135c86bb179d7",
+      "destination": "src/openxfoundry/data/cases/X02/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X02/permit.input.json",
+      "sha256": "0fccf1083da74088ea5dceefefc4bedf12ae080d5ff0530a57682a8689064293",
+      "destination": "src/openxfoundry/data/cases/X02/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X03/constrain.expected.json",
+      "sha256": "4a3c2a04b60e05befda49449f8a3fdb4e1f90cf31354d1ec2cdee1d6d86f0f04",
+      "destination": "src/openxfoundry/data/cases/X03/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X03/constrain.input.json",
+      "sha256": "7690f476e5b0180cbd33172f7a73d39fd092f26efec2fcfa433866dad621f5e3",
+      "destination": "src/openxfoundry/data/cases/X03/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X03/permit.expected.json",
+      "sha256": "e07832c57d61794120e9c9266eca4aabb864a53a5765b3502dea2c228040b606",
+      "destination": "src/openxfoundry/data/cases/X03/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X03/permit.input.json",
+      "sha256": "ecb41026d7eb7cdb5955e2737c5ac6820e05645bc701055d91d9cb888073bee2",
+      "destination": "src/openxfoundry/data/cases/X03/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X04/constrain.expected.json",
+      "sha256": "bb2ab167c3172433106653943fcdba42f2c8843eb120ed5328b35cb75984b2e4",
+      "destination": "src/openxfoundry/data/cases/X04/constrain.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X04/constrain.input.json",
+      "sha256": "df44f4b78567ca47be44d4c57eb3ee284f293480896213e9807a9fa37372beb4",
+      "destination": "src/openxfoundry/data/cases/X04/constrain.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X04/permit.expected.json",
+      "sha256": "7ba20730690bb56f4c84b3b933e608a1bf6548b5f9f96c71e10e0ec3d0dba78b",
+      "destination": "src/openxfoundry/data/cases/X04/permit.expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/X04/permit.input.json",
+      "sha256": "3b235e8f09a76d77d62044aad45c79b2182d9bcdf525591915d2e64ae3e954e2",
+      "destination": "src/openxfoundry/data/cases/X04/permit.input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/cases/index.json",
+      "sha256": "c1291b63114d95c6866de5c33fd5b61a52c3de9b5117fd050a629cf3f0ec6fe9",
+      "destination": "src/openxfoundry/data/cases/index.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/coverage.json",
+      "sha256": "b943f993eb11cea64ab9c66db4a67c09523fafb51693f625ea9abdf94ee7209d",
+      "destination": "src/openxfoundry/data/coverage.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/attempt.json",
+      "sha256": "a8aba35e7ec34f8697acb16dd8c46e5326a5e1f69b7114d23b2c96622703fd5b",
+      "destination": "src/openxfoundry/data/schemas/attempt.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/binding.json",
+      "sha256": "9dfae72912716217b5825d3a53a8eb007ad4204225bd80ed8f952163cf983cc2",
+      "destination": "src/openxfoundry/data/schemas/binding.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/common.json",
+      "sha256": "b93430d436df3ff11240135f1037398dad59cfbfdc547225539508ca00eb5297",
+      "destination": "src/openxfoundry/data/schemas/common.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/consent.json",
+      "sha256": "09551dbab0c5e9f65ed4068d84590087853db2edbfa89d0f22873ff054b4d4af",
+      "destination": "src/openxfoundry/data/schemas/consent.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/control.json",
+      "sha256": "90355c6ed798b018d2d29a6559629219f9a2b706855c9b9d2e6fa7004e647b61",
+      "destination": "src/openxfoundry/data/schemas/control.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/decision.json",
+      "sha256": "e9d61c0d022ed313405b501f1c4514b343f0eff2ccc2f574aa834ef84bcf6fdf",
+      "destination": "src/openxfoundry/data/schemas/decision.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/expected.json",
+      "sha256": "1fb867d772166e901d639e909daccf106cf52a9a0b1f25144f46c25a7365c575",
+      "destination": "src/openxfoundry/data/schemas/expected.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/gate.json",
+      "sha256": "8f94329c51d3aa4a572e8060a3db4a0d0ace8c82ed93a8dcad5ba415358dcbb5",
+      "destination": "src/openxfoundry/data/schemas/gate.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/index.json",
+      "sha256": "45cf64e7fb9b4d374045057c3798ed28e1d62dd351fa684e35e5fdf7b35c0a53",
+      "destination": "src/openxfoundry/data/schemas/index.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/input.json",
+      "sha256": "5db2681c321d329337890b61091f2c356408a35ea61bce1b29cfdd81a869bf95",
+      "destination": "src/openxfoundry/data/schemas/input.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/installation.json",
+      "sha256": "87d5f70b8db0c5dd4013f4a8fb9a4d1f7fc92f83c58f1cf08a9038b6763e8c22",
+      "destination": "src/openxfoundry/data/schemas/installation.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/invitation.json",
+      "sha256": "db08ab6241578316004c27b859ad9b2af1feef55e9ddc10053245f4356d5684b",
+      "destination": "src/openxfoundry/data/schemas/invitation.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/membership.json",
+      "sha256": "e67936146dca16f0392badf84824c60f10a30307a78eed507c1af87d1b027853",
+      "destination": "src/openxfoundry/data/schemas/membership.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/participant.json",
+      "sha256": "663115e084672dccf4a2a6ec7c424bc55ba86680fb74375e3e7b47fa462c7e8a",
+      "destination": "src/openxfoundry/data/schemas/participant.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/plan.json",
+      "sha256": "64218d0f5f9da815a390ec3543056a6c01d59ec1ea7dc73ff64d31c3f5688826",
+      "destination": "src/openxfoundry/data/schemas/plan.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/qualification.json",
+      "sha256": "0792e74df9e490aaffb8abf6e46edd20a5cbebc14553adeb435eacfcf52bbfa7",
+      "destination": "src/openxfoundry/data/schemas/qualification.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/receipt.json",
+      "sha256": "296bddc7f367140f7267b1754af746d254cd879c0b585a95215c2424f898286a",
+      "destination": "src/openxfoundry/data/schemas/receipt.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/report.json",
+      "sha256": "8d039aebd87ff0aafb038a539807456c879292e7fadef11a3ff57223199f7568",
+      "destination": "src/openxfoundry/data/schemas/report.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/request.json",
+      "sha256": "359d8460742302f7481be2fb91748750218a6133d400513c8e9475a3d43a21e8",
+      "destination": "src/openxfoundry/data/schemas/request.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/reservation.json",
+      "sha256": "1de407a8ddf589b2ebd2716967708fee3a576704cc1b80774810ebff1565fd4a",
+      "destination": "src/openxfoundry/data/schemas/reservation.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/ring.json",
+      "sha256": "c487a4bb93499be2c5b386b294e1a095103d2e849116fd8e4bf830cb8874f5b7",
+      "destination": "src/openxfoundry/data/schemas/ring.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/selection.json",
+      "sha256": "117f93b59afc80a3c7efb752ffeb617b40ffd1e76c8d497ce7db19a23c6fc019",
+      "destination": "src/openxfoundry/data/schemas/selection.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/data/schemas/usage.json",
+      "sha256": "75dcee81ebe24361609fb08cd2538a369feb2fbd9182e646643646da73f430a5",
+      "destination": "src/openxfoundry/data/schemas/usage.json",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/decisions.py",
+      "sha256": "197112ec7edfebbdf80086fae7bb668016ec5084c96de164c5962badf4e9929a",
+      "destination": "src/openxfoundry/decisions.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/intake.py",
+      "sha256": "ef63562a994621986a0e8c2106c2a2c7994514c3c041448f67294e4264f67142",
+      "destination": "src/openxfoundry/intake.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/loader.py",
+      "sha256": "6b73de8c71f14b5d068d2cca911d770b29e89db3cc6c2b85b38c71dc24f4bd52",
+      "destination": "src/openxfoundry/loader.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/membership.py",
+      "sha256": "3450c384d4acf07b00b71df404e9fe7b7423f46b945247ca2127c9fc185cec6e",
+      "destination": "src/openxfoundry/membership.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/participation.py",
+      "sha256": "40e4e80276d5fe57560bfdbd0eb78ef7f80ffcbcf8e6eb76d4c3d4b94608bf1e",
+      "destination": "src/openxfoundry/participation.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/reader.py",
+      "sha256": "c3fd06f41a5db6a222e997e61c2d2ee512c1fcb1d7566900f610d68f368ff24f",
+      "destination": "src/openxfoundry/reader.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/replay.py",
+      "sha256": "91921c85bdd16a464d093910a32ecc55353c31ba519ec435953f49764cdce1c5",
+      "destination": "src/openxfoundry/replay.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/reporting.py",
+      "sha256": "66383e6604c9505dafdb75a525465b9a84b36af71a4a4914e9f9ea2b1d564e58",
+      "destination": "src/openxfoundry/reporting.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/reservations.py",
+      "sha256": "a1148a0c04580f47b467b0dcdee6930ed4f0fabeb8050759b31d81720c0e310d",
+      "destination": "src/openxfoundry/reservations.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/rings.py",
+      "sha256": "ed681ec06f98cce1510a220e2fb4f0a78a55c6db7ab21e8738f479d28323b353",
+      "destination": "src/openxfoundry/rings.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/selections.py",
+      "sha256": "6be71a7f2a694cb3847520738e503e318c6fec7fbdea2bc4c9c3d1734c2d6ff5",
+      "destination": "src/openxfoundry/selections.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/setup.py",
+      "sha256": "cb55305d0176dd81855046e7a235efa830facf7f52935094d38292919de91ac9",
+      "destination": "src/openxfoundry/setup.py",
+      "adapted": false
+    },
+    {
+      "source": "scripts/omnigate_rings/state.py",
+      "sha256": "06207fe106ecbb311184d5af5a150d7564a7cf33ffe36923e7388c1f4ff810ff",
+      "destination": "src/openxfoundry/state.py",
+      "adapted": false
+    },
+    {
+      "source": "specs/051-omnigate-ring-contracts/contracts/decisions.md",
+      "sha256": "456b78e34fd7d868014686b2c22463cdc9be4c93709901cf7d750d31fbd7778d",
+      "destination": "tests/omnigate_rings/decisions.md",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/__init__.py",
+      "sha256": "faa3dc35b3e785ea5f5c23c59286e91d1630d446564d570b9c562da084f71128",
+      "destination": "tests/omnigate_rings/__init__.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/fixtures.py",
+      "sha256": "2ba4dcc746cca4fdef60d972dcf1ba848bc737d5ea1e7d8186ba3f9c8d3c9752",
+      "destination": "tests/omnigate_rings/fixtures.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/independent/read.mjs",
+      "sha256": "8dfefadbc46f10ae04c723d82c06bd11aec997f45d868f45858cf63dc2ed6db2",
+      "destination": "src/openxfoundry/read.mjs",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_attempts.py",
+      "sha256": "0d079483c50cdc5d69a9312dcb10dc0a82b3cec2a7a343aee5a723d455f6efee",
+      "destination": "tests/omnigate_rings/test_attempts.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_availability.py",
+      "sha256": "4a7277f19708a800285bdc104d465269c1581aac0af7c8f65e9585716da715dd",
+      "destination": "tests/omnigate_rings/test_availability.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_budget_cases.py",
+      "sha256": "c916e762eef4c602b16ed60927e4a9bc49dac15b1be371d62a77648bdd196b53",
+      "destination": "tests/omnigate_rings/test_budget_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_budgets.py",
+      "sha256": "1196d5a1ec9c3629e314d6ae9191b81903ec0614ebb746bb011be134b29c966b",
+      "destination": "tests/omnigate_rings/test_budgets.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_common.py",
+      "sha256": "ea3b806422401eb676967a00ad720b380b8406b5f30993467133cac6dc970be6",
+      "destination": "tests/omnigate_rings/test_common.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_compare.py",
+      "sha256": "1396f859f60180e963f7fc551281d3f0a3a90794983a96e2acd64f95f614a913",
+      "destination": "tests/omnigate_rings/test_compare.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_control_cases.py",
+      "sha256": "cb8ad7fbed914c1d5fd62ba491eaef85075720384faefaf858f6a85995be264c",
+      "destination": "tests/omnigate_rings/test_control_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_controls.py",
+      "sha256": "2f97bcc7a5da14d984624f8f21abeb7e691f198930bdfc7bd5e3325bdf9f1786",
+      "destination": "tests/omnigate_rings/test_controls.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_corpus.py",
+      "sha256": "7076a7d47f6e20332dc354b2f5c39f2a1d50e5e720b564646f03ce91c7bf1782",
+      "destination": "tests/omnigate_rings/test_corpus.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_decisions.py",
+      "sha256": "7c67dce24424f56f484c71aaf0ab0d09b1107b91d5caa5b08a7921d2afbde306",
+      "destination": "tests/omnigate_rings/test_decisions.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_fixtures.py",
+      "sha256": "bffb7d43cb77f78c5d60e3c5e88efefb7ccee1984b1896df293e4363c1cda292",
+      "destination": "tests/omnigate_rings/test_fixtures.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_independent.py",
+      "sha256": "ed5b6f772afe742d81219ad9e94e9270177a23c35602c8d1659a573389253ce3",
+      "destination": "tests/omnigate_rings/test_independent.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_intake.py",
+      "sha256": "46151161ac1899844507c61249868841569e571b6c6457dd4bd46ee1aa19aa5c",
+      "destination": "tests/omnigate_rings/test_intake.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_loader.py",
+      "sha256": "23f8c98c79d252d837feb28ecc58f09d60c16f9c57c28ef6a8e4f53957ee963c",
+      "destination": "tests/omnigate_rings/test_loader.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_membership.py",
+      "sha256": "1c6a6b756bc21f53a26ada1df7a5b88ad2577f08ddbe38c53129159409989099",
+      "destination": "tests/omnigate_rings/test_membership.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_membership_cases.py",
+      "sha256": "48004006234542e650baeb34ce13f8edd3bff975f3ec902a2fa2ed5e592b406d",
+      "destination": "tests/omnigate_rings/test_membership_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_participation.py",
+      "sha256": "a070825cc9d57d8047341933e52cc546d715aaf0f2d47649333836a5560dec75",
+      "destination": "tests/omnigate_rings/test_participation.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_reader.py",
+      "sha256": "09f430d8d008b9d31e07603d29edc2a297789457e8b4ec29dd45c70adbd83f68",
+      "destination": "tests/omnigate_rings/test_reader.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_reclaim.py",
+      "sha256": "8a1cf9b01c11a7859db72ffd1fc5bec252da9f228456435023f61b1eee076cd6",
+      "destination": "tests/omnigate_rings/test_reclaim.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_reconciliation.py",
+      "sha256": "6b9bdf9d450e5dfc5f4a3f4fb66a9a080fbcc650181e77c179ad8004e72fa27f",
+      "destination": "tests/omnigate_rings/test_reconciliation.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_replay.py",
+      "sha256": "105cd16581df9a2b4ae7ce2a1786f26a30d0d616f01f9a9f7ad3f2e7ede4554a",
+      "destination": "tests/omnigate_rings/test_replay.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_reporting.py",
+      "sha256": "52e55a925d53386d4821dba4c13c1f19b4c02bdc48da8d45e28d11a6b1885fb1",
+      "destination": "tests/omnigate_rings/test_reporting.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_reservation_cases.py",
+      "sha256": "1a9b8c66dfa9f0778e0f4374d91c67660e8e1758dad05ad59c16a271ec7f0c98",
+      "destination": "tests/omnigate_rings/test_reservation_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_reservations.py",
+      "sha256": "c9d14d772b59b348c6738c080c312952d223bdab00f46a564f0e47f6f78d9211",
+      "destination": "tests/omnigate_rings/test_reservations.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_rings.py",
+      "sha256": "aa6b8f185f07676569afd0646bc5387959aa6525455c9bbc398664186a2261fd",
+      "destination": "tests/omnigate_rings/test_rings.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_selections.py",
+      "sha256": "fb48ce9809e2f740fdb756297521a0c8de453ee1b4efc76b77a88fc5532a7912",
+      "destination": "tests/omnigate_rings/test_selections.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_setup.py",
+      "sha256": "886fdd11d6d035d06c1a66082fe13b85ec691fd50bc8e3da6883a8db1feeb309",
+      "destination": "tests/omnigate_rings/test_setup.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_setup_cases.py",
+      "sha256": "36bedac8bfa676716ab09615f3861d1f13d1c5733e384a11a3099ea3668c13dc",
+      "destination": "tests/omnigate_rings/test_setup_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_signup_cases.py",
+      "sha256": "05e896e770874d487085f6c80d9fd4f787c9c5f92786d0a9cf6adca935a464de",
+      "destination": "tests/omnigate_rings/test_signup_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_source_cases.py",
+      "sha256": "e9ee840dd491d48007eeae12c0825c6d445c46d4058a87e5d43435ca58175889",
+      "destination": "tests/omnigate_rings/test_source_cases.py",
+      "adapted": false
+    },
+    {
+      "source": "tests/omnigate_rings/test_transition_controls.py",
+      "sha256": "f3a58b8eef9de88501e56373acaa14e2398c79a12acd1605234d26b68fd21648",
+      "destination": "tests/omnigate_rings/test_transition_controls.py",
+      "adapted": true
+    },
+    {
+      "source": "tests/omnigate_rings/test_visibility_cases.py",
+      "sha256": "977c2759a63f94e6681390de863a9eeba9140c311df0476021a4d40b69e037c1",
+      "destination": "tests/omnigate_rings/test_visibility_cases.py",
+      "adapted": false
+    }
+  ]
+}

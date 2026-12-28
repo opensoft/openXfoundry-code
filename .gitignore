@@ -10,3 +10,7 @@ venv/
 *.swp
 .idea/
 .vscode/
+
+build/
+dist/
+.coverage

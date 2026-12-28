@@ -1,0 +1,83 @@
+"""Exercise the installed entry point, including its failure boundary."""
+
+import json
+import subprocess
+import sys
+from copy import deepcopy
+from hashlib import sha256
+from pathlib import Path
+
+import pytest
+
+from openxfoundry import __main__ as cli
+from openxfoundry.corpus import collect
+from openxfoundry.loader import DATA, Invalid
+
+
+def invoke(*args, raw=b""):
+    return subprocess.run(
+        [sys.executable, "-m", "openxfoundry", *args],
+        input=raw,
+        capture_output=True,
+        check=False,
+    )
+
+
+@pytest.mark.parametrize("variant", ["permit", "constrain"])
+def test_replay_from_file_or_stdin(variant, tmp_path):
+    raw = (DATA / f"cases/C05/{variant}.input.json").read_bytes()
+    path = tmp_path / "input.json"
+    path.write_bytes(raw)
+    expected = json.loads((DATA / f"cases/C05/{variant}.expected.json").read_bytes())
+    for result in (
+        invoke("--input", str(path), "--compare"),
+        invoke("--input", "-", raw=raw),
+    ):
+        assert result.returncode == 0 and not result.stderr
+        assert json.loads(result.stdout) == dict(expected, kind="report")
+
+
+def test_invalid_input_does_not_echo():
+    data, _ = next(collect("C05"))
+    data["initial"] = {"marker": "sensitive"}
+    for raw in (b'{"x":"sensitive","x":1}', json.dumps(data).encode(), b"\xff"):
+        result = invoke("--input", "-", raw=raw)
+        assert result.returncode == 2 and not result.stdout
+        assert result.stderr == b"Invalid replay input or reader unavailable\n"
+
+
+def test_no_fallback_or_partial_evidence(tmp_path, capsys, monkeypatch):
+    data, expected = next(collect("C05"))
+    data["case"] = "sensitive"
+    path = tmp_path / "input.json"
+    path.write_text(json.dumps(data))
+    monkeypatch.setattr(cli, "independent", lambda _: dict(expected, kind="report"))
+    assert cli.main(["--input", str(path), "--compare"]) == 1
+    captured = capsys.readouterr()
+    assert not captured.out and captured.err == "Reader disagreement\n"
+    assert cli.main(["--input", str(tmp_path / "missing")]) == 2
+    assert cli.main(["--case", ""]) == 2
+
+
+def test_replay_has_no_cross_request_state():
+    data, expected = next(collect("C05"))
+    for _ in range(2):
+        assert cli.replay(json.dumps(data)) == dict(expected, kind="report")
+    bad = deepcopy(data)
+    bad["schema_version"] = "unsupported"
+    with pytest.raises(Invalid):
+        cli.replay(json.dumps(bad))
+
+
+def test_extraction_inventory():
+    root = Path(__file__).resolve().parents[1]
+    provenance = json.loads((root / "provenance.json").read_bytes())
+    paths = set()
+    for row in provenance["files"]:
+        path = root / row["destination"]
+        assert path.is_file() and not path.is_symlink() and root in path.resolve().parents
+        assert path not in paths
+        paths.add(path)
+        if not row["adapted"]:
+            assert sha256(path.read_bytes()).hexdigest() == row["sha256"]
+    assert set((root / "src/openxfoundry/data").rglob("*.json")) <= paths

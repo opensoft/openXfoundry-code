@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openxfoundry"
+version = "0.1.0.dev1"
+description = "Offline managed-attempt decision and evidence replay"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "provenance.json"]
+requires-python = ">=3.12"
+dependencies = [
+  "jsonschema>=4.25.1,<5",
+  "referencing>=0.37,<1",
+  "rfc3339-validator>=0.1.4,<1",
+]
+
+[project.scripts]
+openxfoundry = "openxfoundry.__main__:main"
+
+[tool.setuptools]
+packages = ["openxfoundry"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+openxfoundry = ["read.mjs", "data/*.json", "data/schemas/*.json", "data/cases/*.json", "data/cases/*/*.json"]
