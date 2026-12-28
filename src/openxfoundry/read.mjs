@@ -1,3 +1,4 @@
+// Adapted for deterministic identifier order and explicit accumulator inputs.
 // Independent conformance reader. stdin is exactly one prevalidated input.
 // No fixture paths, expectations, network, wall clock or reference implementation.
 import { isDeepStrictEqual as same } from "node:util";
@@ -19,8 +20,14 @@ const requireFact = (fact, reason) => {
 const record = (kind, values) => ({ kind, schema_version: version, ...values });
 const zero = () => [0, 0, 0, 0];
 const sum = (a, b) => a.map((v, i) => v + b[i]);
-const min = (...args) =>
-  args.reduce((left, right) => (left < right ? left : right));
+const min = (first, ...rest) =>
+  rest.reduce((left, right) => (left < right ? left : right), first);
+
+// Identifiers are ASCII. Match the Python reference regardless of host locale.
+function identifierOrder(left, right) {
+  if (left === right) return 0;
+  return left < right ? -1 : 1;
+}
 const exceeds = (values, limits) => values.some((n, i) => n > limits[i]);
 function ledger(state, d) {
   let device = zero();
@@ -109,7 +116,7 @@ function identity(x) {
   const { state, op, p, f } = x;
   if (op === "discover") {
     const directory = Object.keys(state.rings)
-      .sort()
+      .sort(identifierOrder)
       .map((k) => state.rings[k])
       .filter((r) => r.mode !== "private" && r.instance === null);
     return ["listed", { directory }];
@@ -433,7 +440,7 @@ function budget(x) {
   const { cap, limits } = capacity(trial, f);
   if (p.plan && !same(cap, p.plan.limit)) stop("invalid_plan");
   if (op === "preview") {
-    const combined = Object.values(limits).reduce(sum, zero());
+    const combined = Object.values(limits).reduce((total, row) => sum(total, row), zero());
     return [
       "previewed",
       {
@@ -464,7 +471,7 @@ function budget(x) {
   if (!Object.values(trial.controls).some((c) => c.action === "reduce"))
     trial.applied = trial.revision;
   state.devices[d.id] = trial;
-  return ["plan_approved", { selected: Object.keys(limits).sort() }];
+  return ["plan_approved", { selected: Object.keys(limits).sort(identifierOrder) }];
 }
 function admission(x, a) {
   const { device: d, r, at, op, f, job, state } = x;
@@ -857,7 +864,7 @@ function execute({ initial, events, case: family, variant }) {
       replayed,
       view,
       ...ledger(committed, id),
-      pending: [...(committed.devices[id]?.pending ?? [])].sort(),
+      pending: [...(committed.devices[id]?.pending ?? [])].sort(identifierOrder),
       bytes_released:
         !replayed && decision.reason === "delivered" ? p.attempt.size : 0,
       accepted_results: Number(!replayed && decision.reason === "accepted"),

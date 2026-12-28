@@ -43,7 +43,8 @@ openxfoundry --all --compare
 openxfoundry --input src/openxfoundry/data/cases/C05/permit.input.json --compare
 ```
 
-For stdin use `openxfoundry --input -`. Input follows the local
+Use a relative .json path under the current directory without symlinks.
+For other filenames or piped data use `openxfoundry --input -`. Input follows the local
 [candidate.1 schema](src/openxfoundry/data/schemas/input.json).
 Each replay starts from the supplied synthetic state. Its
 [report](src/openxfoundry/data/schemas/report.json) contains per-event

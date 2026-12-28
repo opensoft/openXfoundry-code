@@ -2,11 +2,12 @@
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 from .compare import Difference, compare, evaluate, independent
-from .loader import Invalid, check, loads
+from .loader import Invalid, check, loads, read
 from .reader import run
 
 
@@ -22,18 +23,27 @@ def replay(raw, *, verify=False):
     return report
 
 
+def read_input(name):
+    if name == "-":
+        return sys.stdin.buffer.read()
+    if not name.endswith(".json") or not all(
+        re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", part) for part in name.split("/")
+    ):
+        raise Invalid("expected a relative JSON path")
+    return read(Path.cwd(), name)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     select = parser.add_mutually_exclusive_group(required=True)
     select.add_argument("--all", action="store_true", help="check all examples")
     select.add_argument("--case", help="check one family, e.g. C05")
-    select.add_argument("--input", help="replay a JSON file or - for stdin")
+    select.add_argument("--input", help="replay a relative .json file or - for stdin")
     parser.add_argument("--compare", action="store_true", help="also run Node.js")
     args = parser.parse_args(argv)
     try:
         if args.input is not None:
-            raw = sys.stdin.buffer.read() if args.input == "-" else Path(args.input).read_bytes()
-            result = replay(raw, verify=args.compare)
+            result = replay(read_input(args.input), verify=args.compare)
         elif args.case == "":
             raise Invalid("empty case")
         else:

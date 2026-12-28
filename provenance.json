@@ -16,6 +16,12 @@
       "adapted": true
     },
     {
+      "source": "requirements/hermes-runtime-contracts.lock",
+      "sha256": "f6072e03e475996275edb03f5c5be5ac6371b24a5ee51d56bd48f8699ed2e5f2",
+      "destination": "requirements.txt",
+      "adapted": true
+    },
+    {
       "source": "scripts/omnigate_rings/__init__.py",
       "sha256": "b6c5f9cb5203f122ca2b0854eaaf0cfcc7a9f2d98febb3e1ad934e3339630d97",
       "destination": "src/openxfoundry/__init__.py",
@@ -1387,7 +1393,7 @@
       "source": "tests/omnigate_rings/independent/read.mjs",
       "sha256": "8dfefadbc46f10ae04c723d82c06bd11aec997f45d868f45858cf63dc2ed6db2",
       "destination": "src/openxfoundry/read.mjs",
-      "adapted": false
+      "adapted": true
     },
     {
       "source": "tests/omnigate_rings/test_attempts.py",
