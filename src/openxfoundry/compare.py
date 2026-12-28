@@ -65,7 +65,7 @@ def evaluate(case=None, both=True):
         families.add(data["case"])
         variants += 1
         steps += len(expected["steps"])
-    if not families or (not case and len(families) != 40):
+    if not families or (case is None and (len(families), variants, steps) != (40, 90, 144)):
         raise Difference("coverage mismatch")
     return {
         "families": len(families),

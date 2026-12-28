@@ -3,4 +3,4 @@ and tests from opensoft/openXfactory at d253f975eff0051904fdbc9b010bcc3cc2af126d
 Distributed under the Apache License, Version 2.0. See LICENSE and
 provenance.json for source paths, original digests and modified files.
 Modifications adapt imports, documentation links, test data locations,
-the independent reader path and dependency selection to this package.
+the independent reader path, coverage checks and dependency selection to this package.

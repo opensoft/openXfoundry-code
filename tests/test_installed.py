@@ -81,3 +81,23 @@ def test_extraction_inventory():
         if not row["adapted"]:
             assert sha256(path.read_bytes()).hexdigest() == row["sha256"]
     assert set((root / "src/openxfoundry/data").rglob("*.json")) <= paths
+
+
+@pytest.mark.parametrize("loss", ["variant", "step"])
+def test_complete_comparison_rejects_partial_inventory(loss, monkeypatch):
+    from openxfoundry import compare
+
+    pairs = list(collect())
+    if loss == "variant":
+        pairs = [
+            pair for pair in pairs
+            if pair[0]["variant"] in {"permit", "constrain"}
+        ]
+    else:
+        data, expected = next(pair for pair in pairs if len(pair[1]["steps"]) > 1)
+        data["events"].pop()
+        expected["steps"].pop()
+    assert len({data["case"] for data, _ in pairs}) == 40
+    monkeypatch.setattr(compare, "collect", lambda _: iter(pairs))
+    with pytest.raises(compare.Difference, match="coverage mismatch"):
+        compare.evaluate(both=False)
