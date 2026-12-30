@@ -73,6 +73,8 @@ audit evidence and protective restrictions. They cannot enlarge a grant.
    Compare authenticated values independently of caller-supplied labels.
 3. A matching retry returns the original receipt to the still-authorized caller
    without repeating effects. A changed binding gives `request_conflict`.
+   Facts sent with the retry still count when they show that the host is offline
+   or an affiliation was lost, unless they are older than the evaluation clock.
    An unauthorized requester receives `forbidden` without disclosing a prior
    outcome. A receipt cannot satisfy a current authorization check.
 4. Check the expected revision for fresh writes. On `stale_revision` leave

@@ -5,3 +5,5 @@ provenance.json for source paths, original digests and modified files.
 Modifications adapt imports, documentation links, test data locations,
 the independent reader path and sorting, coverage checks and dependency
 selection to this package.
+Later changes fix bugs in both readers. They are marked as modified in
+provenance.json and tested in tests/omnigate_rings/test_regressions.py.

@@ -19,6 +19,17 @@ const requireFact = (fact, reason) => {
 };
 const record = (kind, values) => ({ kind, schema_version: version, ...values });
 const zero = () => [0, 0, 0, 0];
+const empty = () => Object.create(null);
+
+// "constructor" is an allowed identifier. Without a prototype, an object holds
+// only its own entries and none of the names that JavaScript adds.
+function copy(value) {
+  if (Array.isArray(value)) return value.map(copy);
+  if (value === null || typeof value !== "object") return value;
+  const result = empty();
+  for (const key of Object.keys(value)) result[key] = copy(value[key]);
+  return result;
+}
 const sum = (a, b) => a.map((v, i) => v + b[i]);
 const min = (first, ...rest) =>
   rest.reduce((left, right) => (left < right ? left : right), first);
@@ -31,7 +42,7 @@ function identifierOrder(left, right) {
 const exceeds = (values, limits) => values.some((n, i) => n > limits[i]);
 function ledger(state, d) {
   let device = zero();
-  const rings = Object.create(null);
+  const rings = empty();
   for (const hold of Object.values(state.reservations))
     if (hold.device === d) {
       device = sum(device, hold.charge);
@@ -170,8 +181,8 @@ function install(x) {
       state: "preparing",
       consent: c,
       work: false,
-      selected: {},
-      qualified: {},
+      selected: empty(),
+      qualified: empty(),
     });
     d.revision++;
     return ["install_approved", { stage: d.state }];
@@ -219,9 +230,9 @@ function qualification(x) {
       at < t.expires,
     "qualification_failed",
   );
-  (d.qualified[r] ??= {})[profile] = t.revision;
-  d.test_expiry ??= {};
-  (d.test_expiry[r] ??= {})[profile] = t.expires;
+  (d.qualified[r] ??= empty())[profile] = t.revision;
+  d.test_expiry ??= empty();
+  (d.test_expiry[r] ??= empty())[profile] = t.expires;
   d.state = "ready";
   return ["qualified", { stage: "ready" }];
 }
@@ -375,7 +386,7 @@ function capacity(d, f) {
     "limit_unsupported",
   );
   const cap = d.limit.map((v, i) => Math.min(v, f.safe[i], f.policy_limit[i]));
-  const limits = Object.create(null);
+  const limits = empty();
   let allocated = 0;
   for (const [key, row] of Object.entries(d.selected)) {
     allocated += row.share;
@@ -392,10 +403,10 @@ function capacity(d, f) {
 }
 function budget(x) {
   const { p, f, op, device: d, at, state } = x;
-  const trial = structuredClone(d);
+  const trial = copy(d);
   if (p.plan) {
     const { entries, limit, window, zone, idle_only, battery_ok } = p.plan;
-    const selected = Object.create(null);
+    const selected = empty();
     for (const row of entries) {
       const { ring, percent, slots, terms, generation, profiles, window } = row;
       requireFact(
@@ -620,7 +631,7 @@ function cleanup(x) {
     requireFact(bytes <= h.charge[2], "invalid_plan");
     h.status = "terminated";
     h.charge = [0, 0, bytes, 0];
-    d.stats ??= {};
+    d.stats ??= empty();
     const m = (d.stats[r] ??= { jobs: 0, cpu_ms: 0, peak_memory: 0 });
     m.jobs++;
     m.cpu_ms += f.cpu_ms ?? 0;
@@ -630,7 +641,9 @@ function cleanup(x) {
   if (h.status !== "terminated" || !f.reclaimed) wait("cleanup_pending");
   delete state.reservations[job];
   (state.retired ??= []).push(job);
-  d.pending = d.pending.filter((k) => k !== job);
+  // An offline host still has to reconcile, also after an attempt named "host".
+  if (job !== "host" || d.online)
+    d.pending = d.pending.filter((k) => k !== job);
   return ["reclaimed"];
 }
 function invalidate(state, d, keys, op, at) {
@@ -658,7 +671,12 @@ function control(x) {
   const { op, f, state, at, p, device: d, r } = x;
   if (op === "reconcile") {
     if (!f.online || !f.confirmed) wait("reconcile_pending");
-    if (d.pending.some((j) => j !== "host")) wait("cleanup_pending");
+    // "host" can mean the host itself or an attempt of that name.
+    const open = d.pending.filter((j) => {
+      const hold = state.reservations[j];
+      return j !== "host" || (hold?.device === d.id && hold.cancelled);
+    });
+    if (open.length) wait("cleanup_pending");
     d.online = true;
     d.applied = d.revision;
     d.pending = [];
@@ -722,13 +740,13 @@ function control(x) {
 }
 function usage(x) {
   const d = x.device,
-    stats = d.stats ?? {},
+    stats = d.stats ?? empty(),
     rings = ledger(x.state, d.id).rings;
   const keys =
     x.actor === d.owner
       ? Object.keys({ ...d.selected, ...stats, ...rings })
       : [x.r];
-  const usage = Object.create(null);
+  const usage = empty();
   for (const k of keys) {
     const current = rings[k] ?? zero();
     const inactive = d.controls[k]?.action ?? (current[3] ? "busy" : "idle");
@@ -771,11 +789,23 @@ function handle(x) {
     return control(x);
   stop("unsupported");
 }
+// A host that went offline and a lost affiliation also count on a repeated request.
+function restrict(snapshot, { op, f, r, scope }) {
+  const target = snapshot.devices[scope.device];
+  if (
+    !target ||
+    !["dispatch", "reserve", "deliver", "accept_result", "renew"].includes(op)
+  )
+    return;
+  if (f.online === false) target.online = false;
+  if (f.affiliated === false && snapshot.memberships[r])
+    snapshot.memberships[r].status = "suspended";
+}
 function execute({ initial, events, case: family, variant }) {
   let committed = initial;
   const receipts = new Map();
   const steps = events.map(({ request, actor, at, facts: f }) => {
-    const state = structuredClone(committed);
+    const state = copy(committed);
     const { operation: op, operation_id: key, payload: p, scope } = request;
     const { ring: r, attempt: job, device: id } = scope;
     const device = state.devices[id];
@@ -809,6 +839,8 @@ function execute({ initial, events, case: family, variant }) {
           stop("request_conflict", "conflict");
         replayed = true;
         decision = previous.decision;
+        // The expected revision belongs to the first request, so only time decides.
+        if (at >= committed.clock) restrict(committed, ctx);
       } else {
         requireFact(at >= state.clock, "authority_expired");
         if (write && device && device.revision !== request.expected_revision)
@@ -818,19 +850,7 @@ function execute({ initial, events, case: family, variant }) {
           if (!target) continue;
           if (op === "qualify" && target.qualified[r])
             delete target.qualified[r][scope.profile];
-          if (
-            [
-              "dispatch",
-              "reserve",
-              "deliver",
-              "accept_result",
-              "renew",
-            ].includes(op)
-          ) {
-            if (f.online === false) target.online = false;
-            if (f.affiliated === false && snapshot.memberships[r])
-              snapshot.memberships[r].status = "suspended";
-          }
+          restrict(snapshot, ctx);
         }
         const [reason, projection] = handle(ctx);
         view = projection ?? {};
@@ -875,4 +895,4 @@ function execute({ initial, events, case: family, variant }) {
 let raw = "";
 process.stdin.setEncoding("utf8");
 for await (const chunk of process.stdin) raw += chunk;
-process.stdout.write(JSON.stringify(execute(JSON.parse(raw))) + "\n");
+process.stdout.write(JSON.stringify(execute(copy(JSON.parse(raw)))) + "\n");

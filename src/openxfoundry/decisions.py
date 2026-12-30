@@ -99,7 +99,21 @@ def observe(s, e):
         return
     if op == "qualify":
         d["qualified"].get(ring, {}).pop(scope["profile"], None)
-    if op in ("deliver", "reserve", "dispatch", "accept_result", "renew"):
+    restrict(s, e)
+
+
+def restrict(s, e):
+    """A host that went offline and a lost affiliation also count on a repeated request."""
+    scope = e["request"]["scope"]
+    ring = scope["ring"]
+    d = s["devices"].get(scope["device"])
+    if d and e["request"]["operation"] in (
+        "deliver",
+        "reserve",
+        "dispatch",
+        "accept_result",
+        "renew",
+    ):
         facts = e["facts"]
         if facts.get("online") is False:
             d["online"] = False
@@ -169,6 +183,9 @@ class Engine:
             if mutate and key in self.receipts:
                 decision = replay(self.receipts[key], digest)
                 prior = True
+                # The expected revision belongs to the first request, so only time decides.
+                if e["at"] >= self.state["clock"]:
+                    restrict(self.state, e)
             else:
                 if e["at"] < self.state["clock"]:
                     refuse("authority_expired")
