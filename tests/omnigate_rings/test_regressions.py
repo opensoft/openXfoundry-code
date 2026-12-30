@@ -6,11 +6,12 @@ import pytest
 
 from openxfoundry import compare
 from openxfoundry.corpus import collect
+from openxfoundry.decisions import Engine
 from openxfoundry.loader import Invalid
 from openxfoundry.reader import run
 from openxfoundry.state import record
 
-from .fixtures import END, edit, event, offer, world
+from .fixtures import END, attempt, edit, event, offer, reservation, world
 
 LATER = "2026-01-01T12:01:00Z"
 READY = {"approved": True, "confirmed": True, "affiliated": True, "runtime": 1}
@@ -68,8 +69,6 @@ def test_a_repeated_qualification_stays_valid():
     assert compare.independent(data) == report
     assert reasons(report["steps"]) == ["qualified", "qualified"]
     ring, profile = (test["request"]["scope"][k] for k in ("ring", "profile"))
-    from openxfoundry.decisions import Engine
-
     engine = Engine(data["initial"])
     for item in data["events"]:
         engine.apply(item)
@@ -209,3 +208,82 @@ def test_both_readers_agree_when_any_field_is_missing():
                     fields[field] = value
                     tried[op] += 1
     assert len(tried) >= 25 and sum(tried.values()) >= 100
+
+
+def member_with(status, ring):
+    """A person with this status who also has an unused invitation to a private ring."""
+    initial = world()
+    initial["memberships"][ring]["status"] = status
+    if initial["rings"][ring]["mode"] == "private":
+        initial["invites"]["i1"] = dict(INVITATION)
+    return initial
+
+
+def back(ring, seq, rev=2):
+    """The person asks to come back, with the invitation where one is needed."""
+    invite = {"invite": "i1"} if ring == "a" else {}
+    return event("accept" if invite else "join", ring, seq=seq, rev=rev, terms=1, **invite)
+
+
+def state_after(events, initial):
+    engine = Engine(initial)
+    for item in events:
+        engine.apply(item)
+    return engine.state
+
+
+@pytest.mark.parametrize("ring", ["a", "x", "z"])
+def test_a_suspended_person_cannot_leave_and_come_back(ring):
+    events = [
+        event("suspend", ring),
+        event("leave", ring, seq=2, rev=2),
+        back(ring, seq=3),
+        edit([(ring, "100", 1)], seq=4, rev=2),
+        offer("reserve", ring, seq=5, rev=2),
+    ]
+    initial = member_with("active", ring)
+    steps = replay(events, initial)
+    assert reasons(steps)[:3] == ["suspended", "left", "authority_revoked"]
+    assert [s["decision"]["outcome"] for s in steps[2:]] == ["deny"] * 3
+    assert state_after(events, initial)["memberships"][ring]["status"] == "suspended"
+
+
+@pytest.mark.parametrize("ring", ["a", "x", "z"])
+@pytest.mark.parametrize("status", ["denied", "suspended"])
+def test_leaving_keeps_the_status_but_still_ends_the_work(status, ring):
+    initial = member_with(status, ring)
+    initial["reservations"]["j1"] = reservation(attempt(ring))
+    events = [event("leave", ring), back(ring, seq=2)]
+    steps = replay(events, initial)
+    assert reasons(steps) == ["left", "authority_revoked"]
+    assert steps[0]["pending"] == ["j1"]
+    after = state_after(events, initial)
+    assert after["memberships"][ring]["status"] == status
+    assert ring in initial["devices"]["pc1"]["selected"]
+    assert ring not in after["devices"]["pc1"]["selected"]
+    assert after["reservations"]["j1"]["cancelled"]
+
+
+def test_leaving_does_not_hide_a_lost_affiliation():
+    events = [
+        offer("reserve", "x"),
+        offer("deliver", "x", seq=2, affiliated=False),
+        event("leave", "x", seq=3),
+        back("x", seq=4),
+    ]
+    assert reasons(replay(events)) == [
+        "reserved",
+        "authority_revoked",
+        "left",
+        "authority_revoked",
+    ]
+
+
+@pytest.mark.parametrize("status", ["active", "pending", "left"])
+@pytest.mark.parametrize("ring", ["a", "x", "z"])
+def test_anyone_else_can_leave_and_come_back(status, ring):
+    answer = "approval_pending" if ring == "z" else "joined"
+    initial = member_with(status, ring)
+    leave = event("leave", ring)
+    assert reasons(replay([leave, back(ring, seq=2)], initial)) == ["left", answer]
+    assert state_after([leave], initial)["memberships"][ring]["status"] == "left"

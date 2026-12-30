@@ -691,13 +691,15 @@ function control(x) {
   if (op === "leave" || op === "suspend") {
     const m = state.memberships[r];
     requireFact(m, "authority_revoked");
-    m.status = op === "leave" ? "left" : "suspended";
+    if (op === "suspend") m.status = "suspended";
+    // Leaving lifts neither a suspension nor a denial.
+    else if (!["suspended", "denied"].includes(m.status)) m.status = "left";
     for (const pc of Object.values(state.devices))
       if (pc.person === m.person && pc.selected[r]) {
         invalidate(state, pc, [r], op, at);
         pc.revision++;
       }
-    return [m.status];
+    return [op === "leave" ? "left" : "suspended"];
   }
   const keys = p.all || op === "withdraw" ? Object.keys(d.selected) : [r];
   if (op === "withdraw") {
