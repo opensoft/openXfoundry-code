@@ -17,6 +17,8 @@ const wait = (reason) => stop(reason, "wait");
 const requireFact = (fact, reason) => {
   if (!fact) stop(reason);
 };
+// A request that lacks a field or names an unknown ring is malformed.
+const need = (value) => value ?? stop("malformed");
 const record = (kind, values) => ({ kind, schema_version: version, ...values });
 const zero = () => [0, 0, 0, 0];
 const empty = () => Object.create(null);
@@ -135,18 +137,19 @@ function identity(x) {
   const link = op === "link",
     person = state.participant;
   requireFact(link ? person.verified && f.both : f.proof, "unverified");
+  const subject = need(p.subject);
   requireFact(
-    p.subject?.includes(":") &&
-      (link || !person.subjects.length || person.subjects.includes(p.subject)),
+    subject.includes(":") &&
+      (link || !person.subjects.length || person.subjects.includes(subject)),
     "unverified",
   );
-  if (!person.subjects.includes(p.subject)) person.subjects.push(p.subject);
+  if (!person.subjects.includes(subject)) person.subjects.push(subject);
   person.verified = true;
   return [link ? "linked" : "verified"];
 }
 function install(x) {
   const { device: d, op, f, p, at, scope } = x;
-  const route = op === "choose_route" ? p.route : d.route;
+  const route = op === "choose_route" ? need(p.route) : d.route;
   requireFact(
     f.eligible &&
       f.policy &&
@@ -239,7 +242,7 @@ function qualification(x) {
 function directory(x) {
   const { op, p, f, state, r, ring, actor, at } = x;
   if (op === "provision") {
-    const a = p.ring;
+    const a = need(p.ring);
     requireFact(
       a.id === r &&
         (a.mode === "private"
@@ -259,9 +262,9 @@ function directory(x) {
     return ["provisioned", { identity: r }];
   }
   if (op === "invite") {
-    const a = p.invitation;
+    const a = need(p.invitation);
     requireFact(
-      !state.invites[p.invite] &&
+      !state.invites[need(p.invite)] &&
         a.issuer === actor &&
         a.ring === r &&
         at < a.expires &&
@@ -272,6 +275,7 @@ function directory(x) {
     state.invites[p.invite] = a;
     return ["invited"];
   }
+  need(ring);
   const m = state.memberships[r];
   if (op === "admit") {
     requireFact(
@@ -325,7 +329,7 @@ function active(x, r) {
     "authority_revoked",
   );
   requireFact(x.at < m.expires, "authority_expired");
-  requireFact(m.terms === x.state.rings[r].terms, "terms_changed");
+  requireFact(m.terms === need(x.state.rings[r]).terms, "terms_changed");
   return m;
 }
 function selection(x, r = x.r) {
@@ -559,7 +563,7 @@ function transfer(x) {
       wait("reconcile_pending");
     return ["renewed"];
   }
-  const a = x.p.attempt,
+  const a = need(x.p.attempt),
     b = d.lease;
   requireFact(
     ring &&
