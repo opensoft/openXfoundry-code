@@ -29,7 +29,10 @@ def control(s, e):
         m = s["memberships"].get(r)
         if not m:
             refuse("authority_revoked")
-        m["status"] = "left" if op == "leave" else "suspended"
+        if op == "suspend":
+            m["status"] = "suspended"
+        elif m["status"] not in ("suspended", "denied"):  # Leaving lifts neither.
+            m["status"] = "left"
         for other in s["devices"].values():
             if r in other["selected"] and other["person"] == m["person"]:
                 cancel(s, other, [r], op, now)

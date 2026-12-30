@@ -147,7 +147,8 @@ their original bounds and recheck them against the current device revision.
 
 Disable removes one device selection. Leave, revocation or lost eligibility
 ends affected grants across devices. Withdrawal ends all grants for one
-installation. Rejoining starts with no selections. Revoke centrally even while
+installation. Rejoining starts with no selections. Leaving does not lift a
+suspension or a denial: that person cannot rejoin. Revoke centrally even while
 offline. The host stops at loss of required authority. Reject late results,
 expose pending cleanup and reconcile before resuming. Keep unrelated files,
 accounts, installations and distributions intact.
