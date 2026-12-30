@@ -87,11 +87,20 @@ def control(s, e):
     }[op], {}
 
 
+def unresolved(s, d):
+    """Pending attempts. The entry "host" can mean the host itself or an attempt of that name."""
+    for job in d["pending"]:
+        item = s["reservations"].get(job)
+        if job != "host" or (item and item["device"] == d["id"] and item["cancelled"]):
+            return True
+    return False
+
+
 def reconcile(s, e):
     d, _r, _, _, f = parts(s, e)
     if not f.get("online") or not f.get("confirmed"):
         refuse("reconcile_pending", "wait")
-    if set(d["pending"]) - {"host"}:
+    if unresolved(s, d):
         refuse("cleanup_pending", "wait")
     d.update(online=True, pending=[], applied=d["revision"])
     d["controls"] = {k: c for k, c in d["controls"].items() if c["action"] != "reduce"}

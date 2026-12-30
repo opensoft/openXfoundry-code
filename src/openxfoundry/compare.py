@@ -17,6 +17,7 @@ class Difference(Exception):
 
 
 def independent(data):
+    check("input", data)
     try:
         result = subprocess.run(
             ["node", str(NODE)],

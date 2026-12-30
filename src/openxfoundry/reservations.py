@@ -59,7 +59,9 @@ def close(s, e):
         refuse("cleanup_pending", "wait")
     del s["reservations"][job]
     s.setdefault("retired", []).append(job)
-    d["pending"].remove(job)
+    # An offline host still has to reconcile, also after an attempt named "host".
+    if job != "host" or d["online"]:
+        d["pending"].remove(job)
     return "reclaimed", {}
 
 

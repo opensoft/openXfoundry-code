@@ -55,7 +55,7 @@
       "source": "scripts/omnigate_rings/controls.py",
       "sha256": "51faabc8e9de7022eb4765da7a3c6efb845c232a17cb305823109be6e1ae6478",
       "destination": "src/openxfoundry/controls.py",
-      "adapted": false
+      "adapted": true
     },
     {
       "source": "scripts/omnigate_rings/corpus.py",
@@ -1297,7 +1297,7 @@
       "source": "scripts/omnigate_rings/decisions.py",
       "sha256": "197112ec7edfebbdf80086fae7bb668016ec5084c96de164c5962badf4e9929a",
       "destination": "src/openxfoundry/decisions.py",
-      "adapted": false
+      "adapted": true
     },
     {
       "source": "scripts/omnigate_rings/intake.py",
@@ -1345,7 +1345,7 @@
       "source": "scripts/omnigate_rings/reservations.py",
       "sha256": "a1148a0c04580f47b467b0dcdee6930ed4f0fabeb8050759b31d81720c0e310d",
       "destination": "src/openxfoundry/reservations.py",
-      "adapted": false
+      "adapted": true
     },
     {
       "source": "scripts/omnigate_rings/rings.py",
